@@ -126,29 +126,27 @@
     </div>
   </header>
 
-  <!-- BANNIÈRE HERO -->
+  <!-- BANNIÈRE HERO ÉPURÉE -->
   <section class="hero">
     <div class="container hero-content">
       <div class="hero-badges-row">
-        <div class="hero-pill">📍 Caen, Côte de Nacre & Côte Fleurie (Calvados)</div>
         <a href="#avis" class="hero-rating-badge">
           <span class="stars">★★★★★</span>
           <strong>5,0/5</strong> sur Google (3 avis)
         </a>
       </div>
       <h1>Entretien & Fleurissement de Sépultures à Caen et sur la Côte de Nacre</h1>
-      <p class="tagline">Mémoire • Respect • Sérénité</p>
       <p class="desc">
-        Prenez soin du souvenir de vos proches à distance. Brossage doux manuel sans Kärcher, fleurissement local et envoi d'un bilan photo & vidéo sous 2h après chaque passage.
+        Prenez soin du souvenir de vos proches à distance, en toute sérénité.
       </p>
       <div class="hero-actions">
         <a href="#commander" class="btn-main">Estimer mon devis gratuit</a>
-        <a href="tel:0659722240" class="btn-secondary">📞 06 59 72 22 40</a>
+        <a href="tel:0659722240" class="btn-secondary">06 59 72 22 40</a>
       </div>
       <div class="trust-bar">
-        <div class="trust-item">📸 Rapport Photo/Vidéo sous 2h</div>
-        <div class="trust-item">🌿 Nettoyage manuel biodégradable</div>
-        <div class="trust-item">⏱️ Réponse & faisabilité sous 48h</div>
+        <div class="trust-item">Nettoyage 100 % manuel sans Kärcher</div>
+        <div class="trust-item">Bilan photo & vidéo sous 2h</div>
+        <div class="trust-item">Réponse sous 48h</div>
       </div>
     </div>
   </section>
@@ -837,4 +835,168 @@
 
         L.circle([49.2872, -0.3122], { color: '#C5B382', fillColor: '#C5B382', fillOpacity: 0.18, radius: 32000 }).addTo(map).bindPopup("Zone Élargie (+25 €)");
         L.circle([49.2872, -0.3122], { color: '#4E7250', fillColor: '#8AA089', fillOpacity: 0.35, radius: 12500 }).addTo(map).bindPopup("Zone Locale (Inclus)");
-        L.marker([49.2872, -0.3122]).addTo(map).bindPopup("<strong>Nacre Sépultures</strong><br>Hermanville-sur-Mer").open
+        L.marker([49.2872, -0.3122]).addTo(map).bindPopup("<strong>Nacre Sépultures</strong><br>Hermanville-sur-Mer").openPopup();
+
+        setTimeout(() => map.invalidateSize(), 500);
+        window.addEventListener('resize', () => map.invalidateSize());
+      }
+      calculateTotal();
+      updateFloatingCta();
+    });
+
+    function onPlanChange() {
+      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
+      const isPack = selectedPlan && selectedPlan.getAttribute('data-ispack') === 'true';
+      const msg = document.getElementById('promo-msg');
+
+      if (appliedPromoCode === "BVN10" && !isPack) {
+        appliedPromoCode = "";
+        if (msg) {
+          msg.className = "promo-feedback promo-error";
+          msg.innerText = "ℹ️ Le code BVN10 est réservé aux Formules 4 passages.";
+        }
+      }
+      calculateTotal();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-input');
+      const msg = document.getElementById('promo-msg');
+      const code = input.value.trim().toUpperCase();
+
+      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
+      const isPack = selectedPlan && selectedPlan.getAttribute('data-ispack') === 'true';
+
+      if (!code) {
+        appliedPromoCode = "";
+        msg.innerText = "";
+        calculateTotal();
+        return;
+      }
+
+      if (code === "BVN10") {
+        if (isPack) {
+          appliedPromoCode = "BVN10";
+          msg.className = "promo-feedback promo-success";
+          msg.innerText = "✓ Code BVN10 appliqué (-10% sur votre Formule 4 passages)";
+        } else {
+          appliedPromoCode = "";
+          msg.className = "promo-feedback promo-error";
+          msg.innerText = "✗ Le code BVN10 s'applique uniquement aux Formules 4 passages.";
+        }
+      } else {
+        appliedPromoCode = "";
+        msg.className = "promo-feedback promo-error";
+        msg.innerText = "✗ Code promotionnel invalide.";
+      }
+
+      calculateTotal();
+    }
+
+    function calculateTotal() {
+      let subtotal = 0;
+      let packPrice = 0;
+      const cartList = document.getElementById('cart-items');
+      if (!cartList) return;
+      cartList.innerHTML = '';
+
+      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
+      let isPack = false;
+      if (selectedPlan) {
+        const planPrice = parseInt(selectedPlan.getAttribute('data-price'), 10);
+        subtotal += planPrice;
+        isPack = selectedPlan.getAttribute('data-ispack') === 'true';
+        if (isPack) packPrice = planPrice;
+        
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        row.innerHTML = `<span>${selectedPlan.value}</span><strong>${planPrice} €</strong>`;
+        cartList.appendChild(row);
+      }
+
+      const checkedOptions = document.querySelectorAll('input[name="Options"]:checked');
+      checkedOptions.forEach(opt => {
+        const optPrice = parseInt(opt.getAttribute('data-price'), 10);
+        subtotal += optPrice;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        row.innerHTML = `<span>+ ${opt.value}</span><strong>${optPrice} €</strong>`;
+        cartList.appendChild(row);
+      });
+
+      const selectCommune = document.getElementById('client-commune');
+      let currentFeeText = "Inclus (0 €)";
+      if (selectCommune && selectCommune.selectedIndex > 0) {
+        const selectedOption = selectCommune.options[selectCommune.selectedIndex];
+        const fee = parseInt(selectedOption.getAttribute('data-fee') || "0", 10);
+        const communeName = selectedOption.text;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+
+        if (selectedOption.value === "hors_zone") {
+          currentFeeText = "Sur devis spécifique";
+          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong style="color: #C5B382;">Sur Devis</strong>`;
+        } else if (fee > 0) {
+          subtotal += fee;
+          currentFeeText = "+ " + fee + " €";
+          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong>+ ${fee} €</strong>`;
+        } else {
+          currentFeeText = "Inclus (0 €)";
+          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong style="color: #2E7D32;">Inclus (0 €)</strong>`;
+        }
+        cartList.appendChild(row);
+      }
+      document.getElementById('hidden-frais').value = currentFeeText;
+
+      let totalFinal = subtotal;
+      if (appliedPromoCode === "BVN10" && isPack && packPrice > 0) {
+        const remise = Math.round(packPrice * 0.10);
+        totalFinal = subtotal - remise;
+
+        const promoRow = document.createElement('div');
+        promoRow.className = 'cart-item-row promo-discount-row';
+        promoRow.innerHTML = `<span>Remise offre de lancement (-10%)</span><strong style="color: #2E7D32;">- ${remise} €</strong>`;
+        cartList.appendChild(promoRow);
+        document.getElementById('hidden-promo').value = "BVN10 (-" + remise + " €)";
+      } else {
+        document.getElementById('hidden-promo').value = "Aucune";
+      }
+
+      document.getElementById('cart-total-price').innerText = totalFinal + " €";
+      document.getElementById('hidden-total').value = totalFinal + " €";
+      return totalFinal;
+    }
+
+    async function handleOrderSubmission(e) {
+      e.preventDefault();
+      const form = document.getElementById('order-form');
+      const btn = form.querySelector('.btn-validate-order');
+
+      btn.innerText = "Transmission en cours...";
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          window.location.href = "merci.html";
+        } else {
+          btn.innerText = "Recevoir mon devis & confirmer";
+          btn.disabled = false;
+          alert("Une erreur est survenue lors de l'envoi. Vous pouvez contacter Antoine directement au 06 59 72 22 40.");
+        }
+      } catch (err) {
+        btn.innerText = "Recevoir mon devis & confirmer";
+        btn.disabled = false;
+        alert("Impossible d'envoyer la demande. Merci d'appeler directement le 06 59 72 22 40.");
+      }
+    }
+  </script>
+</body>
+</html>
