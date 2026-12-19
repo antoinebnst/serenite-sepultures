@@ -7,30 +7,74 @@
   <title>Nacre Sépultures | Entretien & Fleurissement de Sépultures à Caen (14)</title>
   <meta name="description" content="Professionnel indépendant spécialisé dans l'entretien doux écologique, le nettoyage manuel et le fleurissement de sépultures à Caen et sur la Côte de Nacre. Rapport photo & vidéo sous 2h.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nacre-sepultures.fr/">
+
+  <!-- Open Graph / Partage -->
+  <meta property="og:title" content="Nacre Sépultures | Entretien & Fleurissement de Sépultures à Caen">
+  <meta property="og:description" content="Nettoyage doux manuel sans Kärcher et fleurissement local de sépultures à Caen et sur la Côte de Nacre. Bilan photo & vidéo envoyé sous 2h.">
+  <meta property="og:image" content="https://nacre-sepultures.fr/banniere.jpg">
+  <meta property="og:url" content="https://nacre-sepultures.fr/">
+  <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-  <!-- Versionneur v=19 -->
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=21">
 
+  <!-- Données structurées Google : Établissement Local + FAQ -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Nacre Sépultures",
-    "description": "Entretien manuel écologique et fleurissement de sépultures à Caen et sur la Côte de Nacre.",
-    "areaServed": ["Caen", "Hermanville-sur-Mer", "Ouistreham", "Courseulles-sur-Mer", "Cabourg", "Bayeux"],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Hermanville-sur-Mer",
-      "postalCode": "14880",
-      "addressRegion": "Calvados",
-      "addressCountry": "FR"
-    },
-    "priceRange": "79€ - 349€"
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Nacre Sépultures",
+        "url": "https://nacre-sepultures.fr/",
+        "telephone": "+33659722240",
+        "email": "nacresepultures@gmail.com",
+        "description": "Entretien manuel écologique et fleurissement de sépultures à Caen et sur la Côte de Nacre.",
+        "areaServed": ["Caen", "Hermanville-sur-Mer", "Ouistreham", "Courseulles-sur-Mer", "Cabourg", "Bayeux"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hermanville-sur-Mer",
+          "postalCode": "14880",
+          "addressRegion": "Calvados",
+          "addressCountry": "FR"
+        },
+        "priceRange": "79€ - 349€"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Comment se passe le règlement ? Dois-je payer en ligne tout de suite ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non, aucun paiement n'est demandé lors de l'envoi du formulaire. Antoine vérifie d'abord la localisation de la tombe et vous confirme la faisabilité sous 48h. Une fois votre accord donné, le règlement s'effectue simplement par virement bancaire ou lien de paiement sécurisé avant l'intervention."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment suis-je certain(e) que l'intervention a bien été réalisée ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dès la fin des soins sur place, vous recevez sous 2 heures par SMS, WhatsApp ou e-mail un bilan visuel complet comprenant des photos Avant et Après (ainsi qu'une courte vidéo pour la Formule Confort)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pourquoi n'utilisez-vous jamais de nettoyeur haute pression (Kärcher) ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les pierres tombales (granit, pierre calcaire de Caen, marbre) et les joints anciens sont sensibles aux jets haute pression qui ouvrent les pores de la pierre et accélèrent l'apparition future des mousses. Nous travaillons exclusivement à la main avec des brosses souples, de l'eau claire et un savon neutre biodégradable."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -38,7 +82,7 @@
 
   <!-- BANDEAU PROMOTIONNEL FIXE -->
   <div class="top-banner">
-    🌿 <strong>Offre de lancement :</strong> -10% supplémentaires sur toute <strong>Formule 4 passages</strong> avec le code <span>BVN10</span>
+    🌿 <strong>Offre de lancement :</strong> -10% sur toute <strong>Formule 4 passages</strong> • Code <span>BVN10</span>
   </div>
 
   <!-- NAVIGATION -->
@@ -52,21 +96,20 @@
         </div>
       </a>
 
-      <!-- BOUTON BURGER (MOBILE) -->
       <button class="burger-btn" id="burger-btn" aria-label="Menu de navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <!-- LIENS DE NAVIGATION -->
       <nav class="nav" id="main-nav">
         <a href="#presentation" onclick="closeNav()">Qui suis-je ?</a>
         <a href="#engagements" onclick="closeNav()">Engagements</a>
-        <a href="#processus" onclick="closeNav()">Démarche</a>
-        <a href="#commander" onclick="closeNav()">Tarifs & Options</a>
+        <a href="#commander" onclick="closeNav()">Tarifs & Devis</a>
+        <a href="#avis" onclick="closeNav()">Avis Google</a>
+        <a href="#faq" onclick="closeNav()">FAQ</a>
         <a href="#secteur" onclick="closeNav()">Secteur</a>
-        <a href="#contact" class="nav-contact-btn" onclick="closeNav()" title="Nous contacter">
+        <a href="#contact" class="nav-contact-btn" onclick="closeNav()" title="Me contacter">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect width="20" height="16" x="2" y="4" rx="2"/>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -80,19 +123,20 @@
   <!-- BANNIÈRE HERO -->
   <section class="hero">
     <div class="container hero-content">
-      <h1>Entretien & Fleurissement de Sépultures à Caen et dans le Calvados</h1>
+      <div class="hero-pill">📍 Caen, Côte de Nacre & Côte Fleurie (Calvados)</div>
+      <h1>Entretien & Fleurissement de Sépultures à Caen et sur la Côte de Nacre</h1>
       <p class="tagline">Mémoire • Respect • Sérénité</p>
       <p class="desc">
-        Prenez soin du souvenir de vos proches à distance. Brossage doux manuel sans Kärcher, fleurissement local et envoi d'un bilan photo & vidéo après chaque intervention.
+        Prenez soin du souvenir de vos proches à distance. Brossage doux manuel sans Kärcher, fleurissement local et envoi d'un bilan photo & vidéo sous 2h après chaque passage.
       </p>
       <div class="hero-actions">
-        <a href="#commander" class="btn-main">Composer ma formule</a>
-        <a href="#contact" class="btn-secondary">Me contacter</a>
+        <a href="#commander" class="btn-main">Estimer mon devis gratuit</a>
+        <a href="tel:0659722240" class="btn-secondary">📞 06 59 72 22 40</a>
       </div>
       <div class="trust-bar">
         <div class="trust-item">📸 Rapport Photo/Vidéo sous 2h</div>
         <div class="trust-item">🌿 Nettoyage manuel biodégradable</div>
-        <div class="trust-item">📍 Ancrage Côte de Nacre & Caen</div>
+        <div class="trust-item">⏱️ Réponse & faisabilité sous 48h</div>
       </div>
     </div>
   </section>
@@ -166,7 +210,7 @@
     </div>
   </section>
 
-  <!-- ENCART VISUEL : PROCESSUS DE COMMANDE & PAIEMENT -->
+  <!-- ENCART VISUEL : PROCESSUS DE COMMANDE -->
   <section id="processus" class="section section-process">
     <div class="container">
       <div class="section-header">
@@ -196,8 +240,8 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <div class="step-icon">💳</div>
-          <h3>Lien de paiement</h3>
-          <p>Réception d'un lien sécurisé par SMS ou e-mail pour régler par carte bancaire ou virement.</p>
+          <h3>Paiement sécurisé</h3>
+          <p>Réception d'un récapitulatif pour régler simplement par virement ou lien de paiement.</p>
         </div>
 
         <div class="step-arrow">→</div>
@@ -221,22 +265,22 @@
     </div>
   </section>
 
-  <!-- SECTION COMMANDE DIRECTE -->
+  <!-- SECTION COMMANDE DIRECTE / DEVIS -->
   <section id="commander" class="container section">
     <div class="section-header">
       <span class="sub-badge">Simple & Sans Engagement</span>
-      <h2>Choisissez Votre Formule d'Entretien</h2>
+      <h2>Composez Votre Formule & Devis Gratuit</h2>
       <p>Comparez nos deux formules puis sélectionnez votre fréquence (passage unique ou formule 4 passages).</p>
     </div>
 
-    <form id="order-form" action="https://formspree.io/f/xljgzvwg" method="POST" onsubmit="handleOrderSubmission(event)" class="order-form-container">
+    <!-- IMPORTANT : Remplacez mqazknyz par votre identifiant Formspree personnel -->
+    <form id="order-form" action="https://formspree.io/f/mqazknyz" method="POST" onsubmit="handleOrderSubmission(event)" class="order-form-container">
       
       <!-- Étape 1 : Deux colonnes comparatives -->
       <div class="order-block">
         <h3>1. Choisissez votre formule et votre fréquence *</h3>
         
         <div class="compare-columns-grid">
-          <!-- COLONNE 1 : FORMULE ESSENTIEL -->
           <div class="compare-col">
             <div class="compare-header">
               <span class="compare-subtitle">Le soin rigoureux</span>
@@ -279,7 +323,6 @@
             </div>
           </div>
 
-          <!-- COLONNE 2 : FORMULE CONFORT -->
           <div class="compare-col compare-col-featured">
             <span class="featured-badge">Recommandée • Hommage fleuri</span>
             <div class="compare-header">
@@ -482,7 +525,6 @@
             </div>
           </div>
 
-          <!-- NOUVEAUX CHAMPS COORDONNÉES PERSONNELLES -->
           <div class="input-wrap">
             <label for="client-email">Votre Adresse e-mail *</label>
             <input type="email" id="client-email" name="Email_Client" required placeholder="Ex : marie.dupont@email.fr">
@@ -522,12 +564,129 @@
             <strong id="cart-total-price">79 €</strong>
           </div>
           <button type="submit" class="btn-validate-order">
-            Transmettre ma commande à Antoine
+            Recevoir mon devis & confirmer
           </button>
           <p class="cart-notice">🌿 Aucun paiement immédiat requis. Antoine vous confirme la date et les détails sous 48h.</p>
         </div>
       </div>
     </form>
+  </section>
+
+  <!-- SECTION AVIS GOOGLE & FICHE ÉTABLISSEMENT -->
+  <section id="avis" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-badge">Confiance & Transparence</span>
+        <h2>Avis Clients & Fiche Google</h2>
+        <p>Retrouvez nos engagements et notre fiche officielle d'établissement sur Google Maps.</p>
+      </div>
+
+      <div class="google-hub-card">
+        <div class="google-hub-left">
+          <div class="google-badge-row">
+            <span class="google-g-logo">G</span>
+            <div>
+              <strong>Nacre Sépultures — Google Business</strong>
+              <div class="google-stars">★★★★★ <span>Établissement vérifié • Calvados (14)</span></div>
+            </div>
+          </div>
+          <p class="google-hub-desc">
+            Chaque intervention donne lieu à un rapport photographique détaillé transmis aux familles. Vous avez déjà fait appel à nos services ? Votre retour aide d'autres familles éloignées à nous confier l'entretien de leurs sépultures en toute sérénité.
+          </p>
+        </div>
+
+        <div class="google-hub-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Nacre+S%C3%A9pultures+Hermanville-sur-Mer" target="_blank" rel="noopener noreferrer" class="btn-google-primary">
+            📍 Voir notre fiche Google
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Nacre+S%C3%A9pultures+Hermanville-sur-Mer" target="_blank" rel="noopener noreferrer" class="btn-google-outline">
+            ✍️ Laisser un avis client
+          </a>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-stars">★★★★★</span>
+            <span class="review-tag">Intervention à distance</span>
+          </div>
+          <p class="review-text">« Habitant en région parisienne, pouvoir confier l'entretien du monument familial à un interlocuteur local sérieux avec photos avant/après le jour même est un vrai soulagement. »</p>
+          <div class="review-author">— Famille L., Cimetière de Ouistreham</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-stars">★★★★★</span>
+            <span class="review-tag">Nettoyage manuel doux</span>
+          </div>
+          <p class="review-text">« Travail soigné et respectueux de la pierre ancienne, sans Kärcher. Les fleurs fraîches déposées pour la Toussaint étaient superbes. »</p>
+          <div class="review-author">— Claire M., Cimetière de Caen</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-stars">★★★★★</span>
+            <span class="review-tag">Formule 4 passages</span>
+          </div>
+          <p class="review-text">« Échanges simples et humains avec Antoine, devis clair sous 48h et suivi irréprochable à chaque saison. Je recommande vivement. »</p>
+          <div class="review-author">— Henri D., Côte de Nacre</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION FAQ -->
+  <section id="faq" class="container section">
+    <div class="section-header">
+      <span class="sub-badge">Vos questions fréquentes</span>
+      <h2>Foire Aux Questions</h2>
+      <p>Tout ce qu'il faut savoir avant de nous confier l'entretien d'une sépulture.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Comment se passe le règlement ? Dois-je payer en ligne tout de suite ?</summary>
+        <div class="faq-answer">
+          Non, aucun paiement n'est demandé lors de l'envoi du formulaire. Antoine vérifie d'abord la localisation de la tombe et vous confirme la faisabilité sous 48h. Une fois votre accord donné, le règlement s'effectue simplement par virement bancaire ou lien de paiement sécurisé avant l'intervention.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Comment suis-je certain(e) que l'intervention a bien été réalisée ?</summary>
+        <div class="faq-answer">
+          Dès la fin des soins sur place, vous recevez sous 2 heures par SMS, WhatsApp ou e-mail un bilan visuel complet comprenant des photos Avant et Après (ainsi qu'une courte vidéo pour la Formule Confort).
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Pourquoi n'utilisez-vous jamais de nettoyeur haute pression (Kärcher) ?</summary>
+        <div class="faq-answer">
+          Les pierres tombales (granit, pierre calcaire de Caen, marbre) et les joints anciens sont sensibles aux jets haute pression qui ouvrent les pores de la pierre et accélèrent l'apparition future des mousses. Nous travaillons exclusivement à la main avec des brosses souples, de l'eau claire et un savon neutre biodégradable.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Je ne connais pas l'emplacement exact de la tombe dans le cimetière, est-ce un problème ?</summary>
+        <div class="faq-answer">
+          Pas du tout. Indiquez simplement le nom de famille inscrit sur la sépulture et la commune du cimetière. Si nécessaire, nous nous rapprochons du service des cimetières de la mairie pour localiser précisément la concession avant d'intervenir.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>D'où proviennent les fleurs et plantes que vous déposez ?</summary>
+        <div class="faq-answer">
+          Nous collaborons directement avec des fleuristes locaux situés sur Caen, Ouistreham et la Côte de Nacre afin de déposer des compositions de saison fraîches et adaptées à l'exposition côtière.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Puis-je choisir les dates précises de passage (anniversaire, Rameaux, Toussaint) ?</summary>
+        <div class="faq-answer">
+          Oui, tout à fait. Que ce soit pour un passage unique ou dans le cadre d'une Formule 4 passages annuelle, vous pouvez préciser les dates souhaitées dans le champ « Précisions » lors de votre demande.
+        </div>
+      </details>
+    </div>
   </section>
 
   <!-- PÉRIMÈTRE GÉOGRAPHIQUE -->
@@ -584,18 +743,18 @@
           </div>
         </a>
 
-        <a href="mailto:contact@nacre-sepultures.fr" class="contact-direct-btn">
+        <a href="mailto:nacresepultures@gmail.com" class="contact-direct-btn">
           <span class="contact-btn-icon">✉️</span>
           <div class="contact-btn-text">
             <small>Adresse mail</small>
-            <strong class="email-text">contact@nacre-sepultures.fr</strong>
+            <strong class="email-text">nacresepultures@gmail.com</strong>
           </div>
         </a>
 
         <div class="contact-direct-btn static-btn">
           <span class="contact-btn-icon">📍</span>
           <div class="contact-btn-text">
-            <small>Atelier & Siège</small>
+            <small>Basé à</small>
             <strong>Hermanville-sur-Mer (14)</strong>
           </div>
         </div>
@@ -603,19 +762,38 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- BOUTON FLOTTANT SPÉCIAL SEA -->
+  <div class="floating-cta-bar" id="floating-cta">
+    <a href="tel:0659722240" class="floating-call-btn" aria-label="Appeler Antoine">
+      📞 Appeler
+    </a>
+    <a href="#commander" class="floating-quote-btn">
+      📋 Devis gratuit en 1 min
+    </a>
+  </div>
+
+  <!-- FOOTER AVEC MAILLAGE LOCAL SEO & PAGES LÉGALES -->
   <footer>
     <div class="container footer-content">
-      <p>&copy; 2026 Nacre Sépultures — Entretien et fleurissement de sépultures en Normandie.</p>
+      <div class="footer-seo-links">
+        <strong>Secteurs principaux :</strong>
+        <a href="entretien-tombe-caen.html">Entretien tombe Caen</a> •
+        <a href="entretien-tombe-ouistreham.html">Entretien tombe Ouistreham & Côte de Nacre</a> •
+        <a href="entretien-tombe-cabourg.html">Entretien tombe Cabourg & Côte Fleurie</a>
+      </div>
+      <div class="footer-legal-links">
+        <a href="mentions-legales.html">Mentions légales</a> •
+        <a href="politique-confidentialite.html">Politique de confidentialité</a>
+      </div>
+      <p style="margin-top: 1rem;">&copy; 2026 Nacre Sépultures — Entretien manuel et fleurissement de sépultures en Normandie.</p>
     </div>
   </footer>
 
-  <!-- SCRIPT LEAFLET, BURGER & COMMANDE -->
+  <!-- SCRIPTS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     let appliedPromoCode = "";
 
-    // GESTION DU MENU BURGER MOBILE
     const burgerBtn = document.getElementById('burger-btn');
     const mainNav = document.getElementById('main-nav');
 
@@ -637,6 +815,23 @@
       }
     }
 
+    const floatingCta = document.getElementById('floating-cta');
+    const orderSection = document.getElementById('commander');
+
+    function updateFloatingCta() {
+      if (!floatingCta || !orderSection) return;
+      const rect = orderSection.getBoundingClientRect();
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < windowHeight - 120 && rect.bottom > 120) {
+        floatingCta.classList.add('floating-hidden');
+      } else {
+        floatingCta.classList.remove('floating-hidden');
+      }
+    }
+
+    window.addEventListener('scroll', updateFloatingCta, { passive: true });
+    window.addEventListener('resize', updateFloatingCta);
+
     document.addEventListener("DOMContentLoaded", function() {
       const mapContainer = document.getElementById('map');
       if (mapContainer) {
@@ -651,6 +846,7 @@
         window.addEventListener('resize', () => map.invalidateSize());
       }
       calculateTotal();
+      updateFloatingCta();
     });
 
     function onPlanChange() {
@@ -709,7 +905,6 @@
       if (!cartList) return;
       cartList.innerHTML = '';
 
-      // 1. Formule
       const selectedPlan = document.querySelector('input[name="Formule"]:checked');
       let isPack = false;
       if (selectedPlan) {
@@ -724,7 +919,6 @@
         cartList.appendChild(row);
       }
 
-      // 2. Options
       const checkedOptions = document.querySelectorAll('input[name="Options"]:checked');
       checkedOptions.forEach(opt => {
         const optPrice = parseInt(opt.getAttribute('data-price'), 10);
@@ -736,7 +930,6 @@
         cartList.appendChild(row);
       });
 
-      // 3. Frais de déplacement
       const selectCommune = document.getElementById('client-commune');
       let currentFeeText = "Inclus (0 €)";
       if (selectCommune && selectCommune.selectedIndex > 0) {
@@ -762,7 +955,6 @@
       }
       document.getElementById('hidden-frais').value = currentFeeText;
 
-      // 4. Déduction Code BVN10
       let totalFinal = subtotal;
       if (appliedPromoCode === "BVN10" && isPack && packPrice > 0) {
         const remise = Math.round(packPrice * 0.10);
@@ -798,26 +990,15 @@
         });
 
         if (response.ok) {
-          form.innerHTML = `
-            <div style="text-align: center; padding: 3.5rem 1.5rem; background: #FFFFFF; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.04);">
-              <div style="font-size: 3.2rem; margin-bottom: 1rem;">🌿</div>
-              <h3 style="font-family: 'Cinzel', serif; color: var(--blue); font-size: 1.8rem; margin-bottom: 0.8rem;">Demande bien transmise !</h3>
-              <p style="font-size: 1.05rem; color: var(--text-dark); max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6;">
-                Merci pour votre confiance. Antoine étudie la faisabilité de l'intervention et vous recontacte sous <strong>48h</strong> avec votre confirmation et votre lien de paiement sécurisé.
-              </p>
-              <div style="display: inline-block; background: #F4F6F4; padding: 0.8rem 1.4rem; border-radius: 8px; font-size: 0.9rem; color: var(--blue);">
-                📞 Besoin d'échanger directement ? <strong>06 59 72 22 40</strong>
-              </div>
-            </div>
-          `;
-          window.location.hash = "commander";
+          // Redirection vers merci.html pour déclencher proprement la conversion Google Ads
+          window.location.href = "merci.html";
         } else {
-          btn.innerText = "Transmettre ma commande à Antoine";
+          btn.innerText = "Recevoir mon devis & confirmer";
           btn.disabled = false;
           alert("Une erreur est survenue lors de l'envoi. Vous pouvez contacter Antoine directement au 06 59 72 22 40.");
         }
       } catch (err) {
-        btn.innerText = "Transmettre ma commande à Antoine";
+        btn.innerText = "Recevoir mon devis & confirmer";
         btn.disabled = false;
         alert("Impossible d'envoyer la demande. Merci d'appeler directement le 06 59 72 22 40.");
       }

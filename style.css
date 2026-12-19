@@ -1227,4 +1227,15 @@ footer {
   .container {
     width: 94%;
   }
+.footer-seo-links, .footer-legal-links {
+  margin-bottom: 0.6rem;
+  font-size: 0.82rem;
+}
+.footer-seo-links a, .footer-legal-links a {
+  color: var(--gold);
+  text-decoration: none;
+  margin: 0 0.3rem;
+}
+.footer-seo-links a:hover, .footer-legal-links a:hover {
+  text-decoration: underline;
 }
