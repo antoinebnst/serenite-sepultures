@@ -21,9 +21,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 
-  <!-- Données structurées Google : Établissement Local + FAQ -->
+  <!-- Données structurées Google : Établissement Local + Note Google + FAQ -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,12 +38,18 @@
         "areaServed": ["Caen", "Hermanville-sur-Mer", "Ouistreham", "Courseulles-sur-Mer", "Cabourg", "Bayeux"],
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "251 Rue du Clos Hébert",
           "addressLocality": "Hermanville-sur-Mer",
           "postalCode": "14880",
           "addressRegion": "Calvados",
           "addressCountry": "FR"
         },
-        "priceRange": "79€ - 349€"
+        "priceRange": "79€ - 349€",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "3"
+        }
       },
       {
         "@type": "FAQPage",
@@ -123,7 +129,13 @@
   <!-- BANNIÈRE HERO -->
   <section class="hero">
     <div class="container hero-content">
-      <div class="hero-pill">📍 Caen, Côte de Nacre & Côte Fleurie (Calvados)</div>
+      <div class="hero-badges-row">
+        <div class="hero-pill">📍 Caen, Côte de Nacre & Côte Fleurie (Calvados)</div>
+        <a href="#avis" class="hero-rating-badge">
+          <span class="stars">★★★★★</span>
+          <strong>5,0/5</strong> sur Google (3 avis)
+        </a>
+      </div>
       <h1>Entretien & Fleurissement de Sépultures à Caen et sur la Côte de Nacre</h1>
       <p class="tagline">Mémoire • Respect • Sérénité</p>
       <p class="desc">
@@ -577,8 +589,8 @@
     <div class="container">
       <div class="section-header">
         <span class="sub-badge">Confiance & Transparence</span>
-        <h2>Avis Clients & Fiche Google</h2>
-        <p>Retrouvez nos engagements et notre fiche officielle d'établissement sur Google Maps.</p>
+        <h2>Noté 5,0/5 sur Google</h2>
+        <p>Retrouvez les évaluations vérifiées de nos clients directement sur notre fiche Google.</p>
       </div>
 
       <div class="google-hub-card">
@@ -586,51 +598,22 @@
           <div class="google-badge-row">
             <span class="google-g-logo">G</span>
             <div>
-              <strong>Nacre Sépultures — Google Business</strong>
-              <div class="google-stars">★★★★★ <span>Établissement vérifié • Calvados (14)</span></div>
+              <strong>Nacre Sépultures — Fiche Google vérifiée</strong>
+              <div class="google-stars">★★★★★ <span><strong>5,0 / 5</strong> basé sur 3 avis Google</span></div>
             </div>
           </div>
           <p class="google-hub-desc">
-            Chaque intervention donne lieu à un rapport photographique détaillé transmis aux familles. Vous avez déjà fait appel à nos services ? Votre retour aide d'autres familles éloignées à nous confier l'entretien de leurs sépultures en toute sérénité.
+            Chaque intervention fait l'objet d'un bilan visuel complet transmis sous 2 heures. Consultez nos évaluations sur Google ou partagez votre retour après notre passage.
           </p>
         </div>
 
         <div class="google-hub-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Nacre+S%C3%A9pultures+Hermanville-sur-Mer" target="_blank" rel="noopener noreferrer" class="btn-google-primary">
-            📍 Voir notre fiche Google
+          <a href="https://www.google.com/maps/place/Nacre+S%C3%A9pultures/@49.2402381,-0.3337715,12z/data=!3m1!4b1!4m6!3m5!1s0x6eb6d39ef3c9a793:0xe40d75b90fe8f9ba!8m2!3d49.2402675!4d-0.251372!16s%2Fg%2F11zzskj7nn" target="_blank" rel="noopener noreferrer" class="btn-google-primary">
+            ⭐ Consulter nos avis Google
           </a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Nacre+S%C3%A9pultures+Hermanville-sur-Mer" target="_blank" rel="noopener noreferrer" class="btn-google-outline">
-            ✍️ Laisser un avis client
+          <a href="https://www.google.com/maps/place/Nacre+S%C3%A9pultures/@49.2402381,-0.3337715,12z/data=!3m1!4b1!4m6!3m5!1s0x6eb6d39ef3c9a793:0xe40d75b90fe8f9ba!8m2!3d49.2402675!4d-0.251372!16s%2Fg%2F11zzskj7nn" target="_blank" rel="noopener noreferrer" class="btn-google-outline">
+            ✍️ Laisser une note
           </a>
-        </div>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-top">
-            <span class="review-stars">★★★★★</span>
-            <span class="review-tag">Intervention à distance</span>
-          </div>
-          <p class="review-text">« Habitant en région parisienne, pouvoir confier l'entretien du monument familial à un interlocuteur local sérieux avec photos avant/après le jour même est un vrai soulagement. »</p>
-          <div class="review-author">— Famille L., Cimetière de Ouistreham</div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-top">
-            <span class="review-stars">★★★★★</span>
-            <span class="review-tag">Nettoyage manuel doux</span>
-          </div>
-          <p class="review-text">« Travail soigné et respectueux de la pierre ancienne, sans Kärcher. Les fleurs fraîches déposées pour la Toussaint étaient superbes. »</p>
-          <div class="review-author">— Claire M., Cimetière de Caen</div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-top">
-            <span class="review-stars">★★★★★</span>
-            <span class="review-tag">Formule 4 passages</span>
-          </div>
-          <p class="review-text">« Échanges simples et humains avec Antoine, devis clair sous 48h et suivi irréprochable à chaque saison. Je recommande vivement. »</p>
-          <div class="review-author">— Henri D., Côte de Nacre</div>
         </div>
       </div>
     </div>
@@ -772,7 +755,7 @@
     </a>
   </div>
 
-  <!-- FOOTER AVEC MAILLAGE LOCAL SEO & PAGES LÉGALES -->
+  <!-- FOOTER -->
   <footer>
     <div class="container footer-content">
       <div class="footer-seo-links">
@@ -785,7 +768,7 @@
         <a href="mentions-legales.html">Mentions légales</a> •
         <a href="politique-confidentialite.html">Politique de confidentialité</a>
       </div>
-      <p style="margin-top: 1rem;">&copy; 2026 Nacre Sépultures — Entretien manuel et fleurissement de sépultures en Normandie.</p>
+      <p style="margin-top: 1rem;">&copy; 2026 NACRE SEPULTURES — 131 692 493 R.C.S. Caen — Entretien manuel et fleurissement de sépultures en Normandie.</p>
     </div>
   </footer>
 
@@ -794,6 +777,7 @@
   <script>
     let appliedPromoCode = "";
 
+    // Menu burger mobile & tablette
     const burgerBtn = document.getElementById('burger-btn');
     const mainNav = document.getElementById('main-nav');
 
@@ -815,6 +799,7 @@
       }
     }
 
+    // Masquage automatique du bouton flottant quand le formulaire est visible
     const floatingCta = document.getElementById('floating-cta');
     const orderSection = document.getElementById('commander');
 
@@ -832,6 +817,18 @@
     window.addEventListener('scroll', updateFloatingCta, { passive: true });
     window.addEventListener('resize', updateFloatingCta);
 
+    // Une seule question ouverte à la fois dans la FAQ
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            if (other !== item) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+
+    // Initialisation carte Leaflet & panier
     document.addEventListener("DOMContentLoaded", function() {
       const mapContainer = document.getElementById('map');
       if (mapContainer) {
@@ -840,169 +837,4 @@
 
         L.circle([49.2872, -0.3122], { color: '#C5B382', fillColor: '#C5B382', fillOpacity: 0.18, radius: 32000 }).addTo(map).bindPopup("Zone Élargie (+25 €)");
         L.circle([49.2872, -0.3122], { color: '#4E7250', fillColor: '#8AA089', fillOpacity: 0.35, radius: 12500 }).addTo(map).bindPopup("Zone Locale (Inclus)");
-        L.marker([49.2872, -0.3122]).addTo(map).bindPopup("<strong>Nacre Sépultures</strong><br>Hermanville-sur-Mer").openPopup();
-
-        setTimeout(() => map.invalidateSize(), 500);
-        window.addEventListener('resize', () => map.invalidateSize());
-      }
-      calculateTotal();
-      updateFloatingCta();
-    });
-
-    function onPlanChange() {
-      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
-      const isPack = selectedPlan && selectedPlan.getAttribute('data-ispack') === 'true';
-      const msg = document.getElementById('promo-msg');
-
-      if (appliedPromoCode === "BVN10" && !isPack) {
-        appliedPromoCode = "";
-        if (msg) {
-          msg.className = "promo-feedback promo-error";
-          msg.innerText = "ℹ️ Le code BVN10 est réservé aux Formules 4 passages.";
-        }
-      }
-      calculateTotal();
-    }
-
-    function applyPromoCode() {
-      const input = document.getElementById('promo-input');
-      const msg = document.getElementById('promo-msg');
-      const code = input.value.trim().toUpperCase();
-
-      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
-      const isPack = selectedPlan && selectedPlan.getAttribute('data-ispack') === 'true';
-
-      if (!code) {
-        appliedPromoCode = "";
-        msg.innerText = "";
-        calculateTotal();
-        return;
-      }
-
-      if (code === "BVN10") {
-        if (isPack) {
-          appliedPromoCode = "BVN10";
-          msg.className = "promo-feedback promo-success";
-          msg.innerText = "✓ Code BVN10 appliqué (-10% sur votre Formule 4 passages)";
-        } else {
-          appliedPromoCode = "";
-          msg.className = "promo-feedback promo-error";
-          msg.innerText = "✗ Le code BVN10 s'applique uniquement aux Formules 4 passages.";
-        }
-      } else {
-        appliedPromoCode = "";
-        msg.className = "promo-feedback promo-error";
-        msg.innerText = "✗ Code promotionnel invalide.";
-      }
-
-      calculateTotal();
-    }
-
-    function calculateTotal() {
-      let subtotal = 0;
-      let packPrice = 0;
-      const cartList = document.getElementById('cart-items');
-      if (!cartList) return;
-      cartList.innerHTML = '';
-
-      const selectedPlan = document.querySelector('input[name="Formule"]:checked');
-      let isPack = false;
-      if (selectedPlan) {
-        const planPrice = parseInt(selectedPlan.getAttribute('data-price'), 10);
-        subtotal += planPrice;
-        isPack = selectedPlan.getAttribute('data-ispack') === 'true';
-        if (isPack) packPrice = planPrice;
-        
-        const row = document.createElement('div');
-        row.className = 'cart-item-row';
-        row.innerHTML = `<span>${selectedPlan.value}</span><strong>${planPrice} €</strong>`;
-        cartList.appendChild(row);
-      }
-
-      const checkedOptions = document.querySelectorAll('input[name="Options"]:checked');
-      checkedOptions.forEach(opt => {
-        const optPrice = parseInt(opt.getAttribute('data-price'), 10);
-        subtotal += optPrice;
-
-        const row = document.createElement('div');
-        row.className = 'cart-item-row';
-        row.innerHTML = `<span>+ ${opt.value}</span><strong>${optPrice} €</strong>`;
-        cartList.appendChild(row);
-      });
-
-      const selectCommune = document.getElementById('client-commune');
-      let currentFeeText = "Inclus (0 €)";
-      if (selectCommune && selectCommune.selectedIndex > 0) {
-        const selectedOption = selectCommune.options[selectCommune.selectedIndex];
-        const fee = parseInt(selectedOption.getAttribute('data-fee') || "0", 10);
-        const communeName = selectedOption.text;
-
-        const row = document.createElement('div');
-        row.className = 'cart-item-row';
-
-        if (selectedOption.value === "hors_zone") {
-          currentFeeText = "Sur devis spécifique";
-          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong style="color: #C5B382;">Sur Devis</strong>`;
-        } else if (fee > 0) {
-          subtotal += fee;
-          currentFeeText = "+ " + fee + " €";
-          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong>+ ${fee} €</strong>`;
-        } else {
-          currentFeeText = "Inclus (0 €)";
-          row.innerHTML = `<span>Déplacement : ${communeName}</span><strong style="color: #2E7D32;">Inclus (0 €)</strong>`;
-        }
-        cartList.appendChild(row);
-      }
-      document.getElementById('hidden-frais').value = currentFeeText;
-
-      let totalFinal = subtotal;
-      if (appliedPromoCode === "BVN10" && isPack && packPrice > 0) {
-        const remise = Math.round(packPrice * 0.10);
-        totalFinal = subtotal - remise;
-
-        const promoRow = document.createElement('div');
-        promoRow.className = 'cart-item-row promo-discount-row';
-        promoRow.innerHTML = `<span>Remise offre de lancement (-10%)</span><strong style="color: #2E7D32;">- ${remise} €</strong>`;
-        cartList.appendChild(promoRow);
-        document.getElementById('hidden-promo').value = "BVN10 (-" + remise + " €)";
-      } else {
-        document.getElementById('hidden-promo').value = "Aucune";
-      }
-
-      document.getElementById('cart-total-price').innerText = totalFinal + " €";
-      document.getElementById('hidden-total').value = totalFinal + " €";
-      return totalFinal;
-    }
-
-    async function handleOrderSubmission(e) {
-      e.preventDefault();
-      const form = document.getElementById('order-form');
-      const btn = form.querySelector('.btn-validate-order');
-
-      btn.innerText = "Transmission en cours...";
-      btn.disabled = true;
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-          // Redirection vers merci.html pour déclencher proprement la conversion Google Ads
-          window.location.href = "merci.html";
-        } else {
-          btn.innerText = "Recevoir mon devis & confirmer";
-          btn.disabled = false;
-          alert("Une erreur est survenue lors de l'envoi. Vous pouvez contacter Antoine directement au 06 59 72 22 40.");
-        }
-      } catch (err) {
-        btn.innerText = "Recevoir mon devis & confirmer";
-        btn.disabled = false;
-        alert("Impossible d'envoyer la demande. Merci d'appeler directement le 06 59 72 22 40.");
-      }
-    }
-  </script>
-</body>
-</html>
+        L.marker([49.2872, -0.3122]).addTo(map).bindPopup("<strong>Nacre Sépultures</strong><br>Hermanville-sur-Mer").open
